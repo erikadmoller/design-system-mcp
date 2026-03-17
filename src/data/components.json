@@ -1,0 +1,82 @@
+[
+  {
+    "name": "FareCard",
+    "category": "Fare display & selection",
+    "description": "Displays a single fare option with price, cabin class, and fare conditions. Used in fare family comparison grids.",
+    "variants": ["basic", "highlighted", "sold-out"],
+    "props": ["fareClass", "price", "currency", "conditions", "selected", "onSelect"],
+    "accessibility": "Use aria-pressed for selected state. Ensure price and conditions are readable by screen readers.",
+    "usage": "Use in fare family selection steps of a booking flow. Highlight recommended or best-value fares.",
+    "relatedComponents": ["FareGrid", "FareConditionsDrawer", "PriceBreakdown"]
+  },
+  {
+    "name": "FareGrid",
+    "category": "Fare display & selection",
+    "description": "Responsive grid layout for displaying multiple FareCard components side by side for fare family comparison.",
+    "variants": ["2-column", "3-column", "4-column"],
+    "props": ["fares", "selectedFare", "onFareSelect", "loading"],
+    "accessibility": "Grid should be navigable by keyboard. Announce selected fare change to screen readers via aria-live.",
+    "usage": "Primary component for fare family selection screens in NDC and SabreMosaic booking flows.",
+    "relatedComponents": ["FareCard", "FareFilterBar"]
+  },
+  {
+    "name": "AncillaryOfferCard",
+    "category": "Ancillary offers",
+    "description": "Displays a single ancillary product such as a baggage allowance, seat upgrade, or travel insurance offer.",
+    "variants": ["bag", "seat", "upgrade", "insurance", "lounge"],
+    "props": ["type", "title", "description", "price", "currency", "selected", "onAdd", "onRemove"],
+    "accessibility": "Toggle state must be communicated via aria-pressed or aria-checked. Icon-only buttons need aria-label.",
+    "usage": "Use in ancillary upsell flows post fare selection. Group related offers using AncillaryOfferGroup.",
+    "relatedComponents": ["AncillaryOfferGroup", "AncillaryCartSummary"]
+  },
+  {
+    "name": "AncillaryOfferGroup",
+    "category": "Ancillary offers",
+    "description": "Groups multiple AncillaryOfferCard components under a category heading with optional expand/collapse behavior.",
+    "variants": ["expanded", "collapsed"],
+    "props": ["title", "offers", "defaultExpanded", "onToggle"],
+    "accessibility": "Use aria-expanded on the toggle control. Group should have a descriptive aria-label.",
+    "usage": "Use to organise ancillary offers by type (e.g. Bags, Seats, Extras) in the ancillary selection step.",
+    "relatedComponents": ["AncillaryOfferCard", "AncillaryCartSummary"]
+  },
+  {
+    "name": "AncillaryCartSummary",
+    "category": "Ancillary offers",
+    "description": "Persistent summary panel showing selected ancillary items and running total price.",
+    "variants": ["sidebar", "bottom-bar"],
+    "props": ["items", "totalPrice", "currency", "onRemoveItem", "onCheckout"],
+    "accessibility": "Price updates should be announced via aria-live='polite'. Ensure remove buttons have descriptive aria-label.",
+    "usage": "Displayed alongside ancillary selection flow. Sidebar variant for desktop, bottom-bar for mobile.",
+    "relatedComponents": ["AncillaryOfferCard", "PriceBreakdown"]
+  },
+  {
+    "name": "PassengerForm",
+    "category": "Booking forms",
+    "description": "Form for capturing passenger details including name, date of birth, passport information, and contact details.",
+    "variants": ["adult", "child", "infant"],
+    "props": ["passengerType", "index", "initialValues", "onSubmit", "onValidate"],
+    "accessibility": "All inputs must have associated labels. Inline validation errors must be linked via aria-describedby.",
+    "usage": "Used in the passenger details step of a booking flow. Render one per passenger in the itinerary.",
+    "relatedComponents": ["BookingFormStepper", "PassengerSummaryCard"]
+  },
+  {
+    "name": "BookingFormStepper",
+    "category": "Booking forms",
+    "description": "Step indicator and navigation for multi-step booking flows. Shows current step, completed steps, and remaining steps.",
+    "variants": ["horizontal", "vertical"],
+    "props": ["steps", "currentStep", "onStepClick", "allowNonLinearNav"],
+    "accessibility": "Current step indicated via aria-current='step'. Completed steps should be communicated to screen readers.",
+    "usage": "Top-level navigation for booking flows. Horizontal for desktop, vertical for mobile or sidebar layouts.",
+    "relatedComponents": ["PassengerForm", "FareGrid", "AncillaryOfferGroup"]
+  },
+  {
+    "name": "PriceBreakdown",
+    "category": "Booking forms",
+    "description": "Itemised price summary showing base fare, taxes, fees, and ancillary costs with a total.",
+    "variants": ["compact", "detailed"],
+    "props": ["lineItems", "totalPrice", "currency", "showTaxDetail"],
+    "accessibility": "Use a semantic table or list structure. Totals row should be visually and semantically distinct.",
+    "usage": "Use in booking summary panels, checkout screens, and confirmation pages.",
+    "relatedComponents": ["AncillaryCartSummary", "BookingConfirmationCard"]
+  }
+]
